@@ -1,3 +1,5 @@
+import json
+
 nombres = [
     "leche",
     "arroz",
@@ -12,6 +14,39 @@ stocks = [15, 30, 10, 10, 10, 10]
 
 ventas = []
 total_ventas = 0.0
+
+
+def guardar_datos():
+    datos = {
+        "nombres": nombres,
+        "precios": precios,
+        "stocks": stocks,
+        "ventas": ventas,
+        "total_ventas": total_ventas
+    }
+    with open("bodega.json", "w") as archivo:
+        json.dump(datos, archivo, indent=4)
+    print("Datos guardados correctamente.")
+
+
+def cargar_datos():
+    global total_ventas
+    try:
+        with open("bodega.json", "r") as archivo:
+            datos = json.load(archivo)
+            nombres.clear()
+            nombres.extend(datos["nombres"])
+            precios.clear()
+            precios.extend(datos["precios"])
+            stocks.clear()
+            stocks.extend(datos["stocks"])
+            ventas.clear()
+            ventas.extend(datos["ventas"])
+            total_ventas = datos["total_ventas"]
+            print("Datos cargados desde 'bodega.json'.")
+    except FileNotFoundError:
+        print("No se encontró archivo guardado previa. Usando datos iniciales.")
+
 
 def buscar(nombre):
     for i in range(len(nombres)):
@@ -91,8 +126,8 @@ def actualizar():
     else:
         print("Opcion invalida.")
 
-def vender():
 
+def vender():
     global total_ventas
 
     nombre = input("Nombre del producto a vender: ")
@@ -139,6 +174,7 @@ def eliminar():
 
     print("Producto eliminado correctamente.")
 
+
 def reporte_ventas():
     print("\n--- REGISTRO DE VENTAS ---")
 
@@ -154,7 +190,9 @@ def reporte_ventas():
     print("--------------------------------")
     print("Total de ventas: S/", round(total_ventas, 2))
 
+
 def main():
+    cargar_datos()
     while True:
         print("\n===== SISTEMA DE BODEGA =====")
         print("1. Consultar productos")
@@ -180,6 +218,7 @@ def main():
         elif opcion == "6":
             reporte_ventas()
         elif opcion == "7":
+            guardar_datos()
             print("Programa finalizado.")
             break
         else:

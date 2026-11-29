@@ -1,0 +1,28 @@
+{
+    "nombres": [
+        "leche",
+        "arroz",
+        "aceite",
+        "galleta picara",
+        "coca cola 1.5 litros",
+        "inka kola 1.5 litros"
+    ],
+    "precios": [
+        4.5,
+        3.8,
+        11.0,
+        1.0,
+        7.0,
+        7.0
+    ],
+    "stocks": [
+        15,
+        30,
+        10,
+        10,
+        10,
+        10
+    ],
+    "ventas": [],
+    "total_ventas": 0.0
+}
