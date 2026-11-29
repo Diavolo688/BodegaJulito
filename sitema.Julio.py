@@ -175,20 +175,97 @@ def eliminar():
     print("Producto eliminado correctamente.")
 
 
-def reporte_ventas():
-    print("\n--- REGISTRO DE VENTAS ---")
-
+def ver_ventas():
+    print("\n--- HISTORIAL DE VENTAS ---")
     if len(ventas) == 0:
-        print("Todavia no hay ventas registradas.")
+        print("No hay ventas registradas.")
         return
 
-    for venta in ventas:
-        print("Producto:", venta[0],
-              "| Cantidad:", venta[1],
-              "| Total: S/", round(venta[2], 2))
 
-    print("--------------------------------")
-    print("Total de ventas: S/", round(total_ventas, 2))
+    for v in ventas:
+        print(f"Producto: {v[0]:<20} | Cantidad: {v[1]:<5} | Total: S/ {v[2]:.2f}")
+
+def calcular_estadisticas():
+    print("\n--- RESUMEN ESTADÍSTICO DE CAJA ---")
+    if len(ventas) == 0:
+        print("No hay datos para calcular estadísticas.")
+        return
+
+
+    num_ventas = len(ventas)
+    promedio = total_ventas / num_ventas
+
+
+    print(f"Número total de clientes atendidos: {num_ventas}")
+    print(f"Monto total cobrado en caja      : S/ {total_ventas:.2f}")
+    print(f"Gasto promedio por cliente       : S/ {promedio:.2f}")
+
+
+def buscar_venta_producto():
+    print("\n--- BÚSQUEDA DE VENTAS POR PRODUCTO ---")
+    if len(ventas) == 0:
+        print("No hay ventas registradas.")
+        return
+
+
+    busqueda = input("Ingrese el producto a consultar: ").strip().lower()
+    encontrado = False
+
+
+    for v in ventas:
+        if v[0].lower() == busqueda:
+            print(f"-> Venta encontrada | Cantidad: {v[1]} | Total: S/ {v[2]:.2f}")
+            encontrado = True
+
+
+    if not encontrado:
+        print(f"No se registraron ventas del producto '{busqueda}'.")
+
+
+def venta_mas_alta():
+    print("\n--- VENTA DE MAYOR VALOR ---")
+    if len(ventas) == 0:
+        print("No hay ventas registradas.")
+        return
+
+    mayor = ventas[0]
+
+
+    for v in ventas:
+        if v[2] > mayor[2]: 
+            mayor = v
+
+
+    print("La transacción con el monto más alto fue:")
+    print(f"-> Producto : {mayor[0]}")
+    print(f"-> Cantidad : {mayor[1]} unidades")
+    print(f"-> Monto    : S/ {mayor[2]:.2f}")
+
+def reporte_ventas():
+    while True:
+        print("\n=== MÓDULO DE REPORTES Y ANÁLISIS ===")
+        print("1. Ver historial completo de ventas")
+        print("2. Ver estadísticas y ticket promedio")
+        print("3. Buscar ventas por producto")
+        print("4. Ver la venta con el monto más alto")
+        print("0. Volver al menú principal")
+
+
+        opcion = input("Elija una opción: ").strip()
+
+
+        if opcion == "1":
+            ver_ventas()
+        elif opcion == "2":
+            calcular_estadisticas()
+        elif opcion == "3":
+            buscar_venta_producto()
+        elif opcion == "4":
+            venta_mas_alta()
+        elif opcion == "0":
+            break
+        else:
+            print("Opción inválida. Intente de nuevo.")
 
 
 def main():
