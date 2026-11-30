@@ -19,10 +19,16 @@
         15,
         30,
         10,
-        10,
+        8,
         10,
         10
     ],
-    "ventas": [],
-    "total_ventas": 0.0
+    "ventas": [
+        [
+            "galleta picara",
+            2,
+            2.0
+        ]
+    ],
+    "total_ventas": 2.0
 }

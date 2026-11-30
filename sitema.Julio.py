@@ -57,10 +57,16 @@ def buscar(nombre):
 
 def consultar():
     print("\n--- PRODUCTOS ---")
+    valor_total = 0.0
     for i in range(len(nombres)):
+        subtotal = precios[i] * stocks[i]
+        valor_total = valor_total + subtotal
         print("Producto:", nombres[i],
               "| Precio: S/", precios[i],
-              "| Stock:", stocks[i])
+              "| Stock:", stocks[i],
+              "| Subtotal: S/", round(subtotal, 2))
+    print("Total de productos registrados:", len(nombres))
+    print("Valor total del inventario: S/", round(valor_total, 2))
 
 
 def agregar():
@@ -102,6 +108,7 @@ def actualizar():
 
     print("1. Actualizar precio")
     print("2. Actualizar stock")
+    print("3. Reponer stock (sumar unidades)")
 
     opcion = input("Elige una opcion: ")
 
@@ -122,6 +129,15 @@ def actualizar():
             print("Stock actualizado.")
         else:
             print("El stock debe ser minimo 10.")
+
+    elif opcion == "3":
+        unidades = int(input("Unidades a agregar al stock: "))
+
+        if unidades > 0:
+            stocks[i] = stocks[i] + unidades
+            print(f"Stock repuesto. Nuevo stock de {nombres[i]}: {stocks[i]}")
+        else:
+            print("La cantidad a agregar debe ser mayor que cero.")
 
     else:
         print("Opcion invalida.")
@@ -147,9 +163,15 @@ def vender():
         print(f"Stock insuficiente. Solo quedan {stocks[i]} unidades disponibles.")
         return
 
-    stocks[i] -= cantidad
     total = cantidad * precios[i]
+    pago = float(input(f"Total a pagar: S/ {total:.2f}. Monto con el que paga: "))
 
+    if pago < total:
+        print("El monto ingresado no alcanza para completar la venta.")
+        return
+
+    vuelto = pago - total
+    stocks[i] -= cantidad
     total_ventas = total_ventas + total
     ventas.append([nombres[i], cantidad, total])
 
@@ -157,7 +179,11 @@ def vender():
     print(f"Producto: {nombres[i]}")
     print(f"Unidades vendidas: {cantidad}")
     print(f"Total a pagar: S/ {total:.2f}")
+    print(f"Vuelto: S/ {vuelto:.2f}")
     print(f"Stock restante: {stocks[i]}")
+
+    if stocks[i] <= 10:
+        print(f"Aviso: {nombres[i]} tiene stock bajo ({stocks[i]} unidades).")
 
 
 def eliminar():
@@ -166,6 +192,12 @@ def eliminar():
 
     if i == -1:
         print("Producto no encontrado.")
+        return
+
+    print("Producto encontrado:", nombres[i], "| Precio: S/", precios[i], "| Stock:", stocks[i])
+    confirmacion = input("¿Seguro que deseas eliminar este producto? (s/n): ").lower()
+    if confirmacion != "s":
+        print("Eliminación cancelada.")
         return
 
     nombres.pop(i)
@@ -181,9 +213,9 @@ def ver_ventas():
         print("No hay ventas registradas.")
         return
 
-
     for v in ventas:
         print(f"Producto: {v[0]:<20} | Cantidad: {v[1]:<5} | Total: S/ {v[2]:.2f}")
+
 
 def calcular_estadisticas():
     print("\n--- RESUMEN ESTADÍSTICO DE CAJA ---")
@@ -191,10 +223,8 @@ def calcular_estadisticas():
         print("No hay datos para calcular estadísticas.")
         return
 
-
     num_ventas = len(ventas)
     promedio = total_ventas / num_ventas
-
 
     print(f"Número total de clientes atendidos: {num_ventas}")
     print(f"Monto total cobrado en caja      : S/ {total_ventas:.2f}")
@@ -207,16 +237,13 @@ def buscar_venta_producto():
         print("No hay ventas registradas.")
         return
 
-
     busqueda = input("Ingrese el producto a consultar: ").strip().lower()
     encontrado = False
-
 
     for v in ventas:
         if v[0].lower() == busqueda:
             print(f"-> Venta encontrada | Cantidad: {v[1]} | Total: S/ {v[2]:.2f}")
             encontrado = True
-
 
     if not encontrado:
         print(f"No se registraron ventas del producto '{busqueda}'.")
@@ -230,16 +257,15 @@ def venta_mas_alta():
 
     mayor = ventas[0]
 
-
     for v in ventas:
-        if v[2] > mayor[2]: 
+        if v[2] > mayor[2]:
             mayor = v
-
 
     print("La transacción con el monto más alto fue:")
     print(f"-> Producto : {mayor[0]}")
     print(f"-> Cantidad : {mayor[1]} unidades")
     print(f"-> Monto    : S/ {mayor[2]:.2f}")
+
 
 def reporte_ventas():
     while True:
@@ -250,9 +276,7 @@ def reporte_ventas():
         print("4. Ver la venta con el monto más alto")
         print("0. Volver al menú principal")
 
-
         opcion = input("Elija una opción: ").strip()
-
 
         if opcion == "1":
             ver_ventas()
