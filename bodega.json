@@ -1,11 +1,11 @@
 {
     "nombres": [
-        "leche",
-        "arroz",
-        "aceite",
-        "galleta picara",
-        "coca cola 1.5 litros",
-        "inka kola 1.5 litros"
+        "Leche",
+        "Arroz",
+        "Aceite",
+        "Galleta Picara",
+        "Coca Cola 1.5 Litros",
+        "Inka Kola 1.5 Litros"
     ],
     "precios": [
         4.5,
@@ -25,7 +25,7 @@
     ],
     "ventas": [
         [
-            "galleta picara",
+            "Galleta Picara",
             2,
             2.0
         ]
