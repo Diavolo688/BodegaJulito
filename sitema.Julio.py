@@ -101,11 +101,11 @@ def vender():
 
     if cantidad <= 0:
         print("La cantidad debe ser mayor a cero.")
-        return
+        return True
 
     if cantidad > stocks[i]:
         print(f"Stock insuficiente. Solo quedan {stocks[i]} unidades disponibles.")
-        return
+        return True
 
     stocks[i] -= cantidad
     total = cantidad * precios[i]
